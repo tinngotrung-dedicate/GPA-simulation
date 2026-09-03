@@ -30,19 +30,22 @@ const INITIAL_BLOCK_REQ = {
   "(8) GDTC_HP2": {
     "req_tc": 0.0
   },
-  "(9) KTCN_MTNNCN": {
+  "(9) KTQL_KN": {
     "req_tc": 3.0
   },
-  "(10) BATBUOC_NGANH": {
+  "(10) KTCN_MTNNCN": {
+    "req_tc": 3.0
+  },
+  "(11) BATBUOC_NGANH": {
     "req_tc": 13.0
   },
-  "(11) MORONG_TAINANG": {
+  "(12) MORONG_TAINANG": {
     "req_tc": 0.0
   },
-  "(12) BATBUOC_COSONGANH": {
+  "(13) BATBUOC_COSONGANH": {
     "req_tc": 21.0
   },
-  "(13) NGOAICTDT": {
+  "(14) NGOAICTDT": {
     "req_tc": 0.0
   }
 };
@@ -206,6 +209,18 @@ const INITIAL_COURSES = [
   },
   {
     "stt": "14.0",
+    "block": "(3) CHINHTRI",
+    "type": "BB",
+    "code": "SP1039",
+    "name": "Lịch sử Đảng Cộng sản Việt Nam",
+    "tc": 2.0,
+    "score10": 7.3,
+    "gradeChar": "B",
+    "passed": true,
+    "xetTCTD": false
+  },
+  {
+    "stt": "15.0",
     "block": "(4) NGOAINGU",
     "type": "BB",
     "code": "LA1003",
@@ -217,7 +232,7 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "15.0",
+    "stt": "16.0",
     "block": "(4) NGOAINGU",
     "type": "BB",
     "code": "LA1005",
@@ -229,7 +244,7 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "16.0",
+    "stt": "17.0",
     "block": "(4) NGOAINGU",
     "type": "BB",
     "code": "LA1007",
@@ -241,7 +256,7 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "17.0",
+    "stt": "18.0",
     "block": "(4) NGOAINGU",
     "type": "BB",
     "code": "LA1009",
@@ -253,7 +268,7 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "18.0",
+    "stt": "19.0",
     "block": "(5) NHAPMON",
     "type": "BB",
     "code": "CO1005",
@@ -265,7 +280,7 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "19.0",
+    "stt": "20.0",
     "block": "(6) GDQP",
     "type": "BB",
     "code": "MI1003",
@@ -277,7 +292,7 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "20.0",
+    "stt": "21.0",
     "block": "(7) GDTC_HP1",
     "type": "TC",
     "code": "PE1015",
@@ -289,7 +304,7 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "21.0",
+    "stt": "22.0",
     "block": "(8) GDTC_HP2",
     "type": "TC",
     "code": "PE1035",
@@ -301,8 +316,20 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "22.0",
-    "block": "(9) KTCN_MTNNCN",
+    "stt": "23.0",
+    "block": "(9) KTQL_KN",
+    "type": "TC",
+    "code": "IM1025",
+    "name": "Quản lý Dự án cho Kỹ sư",
+    "tc": 3.0,
+    "score10": 9.0,
+    "gradeChar": "A",
+    "passed": true,
+    "xetTCTD": false
+  },
+  {
+    "stt": "24.0",
+    "block": "(10) KTCN_MTNNCN",
     "type": "BB",
     "code": "CO2001",
     "name": "Kỹ năng Chuyên nghiệp cho Kỹ sư",
@@ -313,8 +340,8 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "23.0",
-    "block": "(10) BATBUOC_NGANH",
+    "stt": "25.0",
+    "block": "(11) BATBUOC_NGANH",
     "type": "BB",
     "code": "CO2017",
     "name": "Hệ điều hành",
@@ -325,8 +352,8 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "24.0",
-    "block": "(11) MORONG_TAINANG",
+    "stt": "26.0",
+    "block": "(12) MORONG_TAINANG",
     "type": "BB",
     "code": "CO200B",
     "name": "Cấu trúc Dữ liệu và Giải Thuật (Mở rộng)",
@@ -337,8 +364,8 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "25.0",
-    "block": "(11) MORONG_TAINANG",
+    "stt": "27.0",
+    "block": "(12) MORONG_TAINANG",
     "type": "BB",
     "code": "CO200D",
     "name": "Kiến trúc Máy tính (Mở rộng)",
@@ -349,8 +376,8 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "26.0",
-    "block": "(11) MORONG_TAINANG",
+    "stt": "28.0",
+    "block": "(12) MORONG_TAINANG",
     "type": "BB",
     "code": "CO201D",
     "name": "Hệ điều hành (Mở rộng)",
@@ -361,8 +388,8 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "27.0",
-    "block": "(11) MORONG_TAINANG",
+    "stt": "29.0",
+    "block": "(12) MORONG_TAINANG",
     "type": "BB",
     "code": "CO203E",
     "name": "Lập trình Nâng cao (Mở rộng)",
@@ -373,8 +400,8 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "28.0",
-    "block": "(12) BATBUOC_COSONGANH",
+    "stt": "30.0",
+    "block": "(13) BATBUOC_COSONGANH",
     "type": "BB",
     "code": "CO1023",
     "name": "Hệ thống số",
@@ -385,8 +412,8 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "29.0",
-    "block": "(12) BATBUOC_COSONGANH",
+    "stt": "31.0",
+    "block": "(13) BATBUOC_COSONGANH",
     "type": "BB",
     "code": "CO1027",
     "name": "Kỹ thuật Lập trình",
@@ -397,8 +424,8 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "30.0",
-    "block": "(12) BATBUOC_COSONGANH",
+    "stt": "32.0",
+    "block": "(13) BATBUOC_COSONGANH",
     "type": "BB",
     "code": "CO2003",
     "name": "Cấu trúc Dữ liệu và Giải Thuật",
@@ -409,8 +436,8 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "31.0",
-    "block": "(12) BATBUOC_COSONGANH",
+    "stt": "33.0",
+    "block": "(13) BATBUOC_COSONGANH",
     "type": "BB",
     "code": "CO2007",
     "name": "Kiến trúc Máy tính",
@@ -421,8 +448,8 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "32.0",
-    "block": "(12) BATBUOC_COSONGANH",
+    "stt": "34.0",
+    "block": "(13) BATBUOC_COSONGANH",
     "type": "BB",
     "code": "CO2039",
     "name": "Lập trình Nâng cao",
@@ -433,8 +460,8 @@ const INITIAL_COURSES = [
     "xetTCTD": false
   },
   {
-    "stt": "33.0",
-    "block": "(13) NGOAICTDT",
+    "stt": "35.0",
+    "block": "(14) NGOAICTDT",
     "type": "NGOAICTDT",
     "code": "CO3085",
     "name": "Xử lý Ngôn ngữ Tự nhiên",

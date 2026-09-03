@@ -337,6 +337,31 @@ table.course-table th {
   padding: 12px 14px;
   border-bottom: 1px solid var(--border-color);
   white-space: nowrap;
+  user-select: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+table.course-table th[onclick]:hover {
+  color: var(--accent-primary);
+  background: rgba(30, 41, 59, 0.8);
+}
+
+.sort-icon {
+  margin-left: 4px;
+  font-size: 0.75rem;
+  opacity: 0.4;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.sort-icon.active {
+  opacity: 1;
+  color: var(--accent-cyan);
+}
+
+.sort-select {
+  border-color: rgba(99, 102, 241, 0.35);
+  background: rgba(99, 102, 241, 0.08);
+  font-weight: 600;
 }
 
 table.course-table td {

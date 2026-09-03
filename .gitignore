@@ -11,3 +11,7 @@ Thumbs.db
 # Excel data files
 *.xlsx
 *.xls
+
+# Python cache
+__pycache__/
+*.py[cod]

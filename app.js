@@ -202,20 +202,138 @@ function renderBlocksSidebar() {
   });
 }
 
+// Sorting state
+let currentSort = {
+  column: 'default', // 'default' | 'code' | 'name' | 'tc' | 'score' | 'gpa'
+  direction: 'asc'   // 'asc' | 'desc'
+};
+
+// Toggle sorting by clicking on table header
+function toggleSortColumn(col) {
+  const sortSelect = document.getElementById('sortSelect');
+  if (currentSort.column === col) {
+    currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
+  } else {
+    currentSort.column = col;
+    // Default order for scores & credits is desc (cao nhất trước), otherwise asc
+    currentSort.direction = (col === 'score' || col === 'gpa' || col === 'tc') ? 'desc' : 'asc';
+  }
+
+  // Sync with sort dropdown if mapping exists
+  if (sortSelect) {
+    const key = `${currentSort.column}_${currentSort.direction}`;
+    if (sortSelect.querySelector(`option[value="${key}"]`)) {
+      sortSelect.value = key;
+    } else {
+      sortSelect.value = 'default';
+    }
+  }
+
+  renderTable();
+}
+
+// Update Sort Icons in Table Header
+function updateSortIcons() {
+  const cols = ['code', 'name', 'tc', 'score', 'gpa'];
+  cols.forEach(col => {
+    const icon = document.getElementById(`sortIcon_${col}`);
+    if (!icon) return;
+    if (currentSort.column === col) {
+      icon.className = `fas fa-sort-${currentSort.direction === 'asc' ? 'up' : 'down'} sort-icon active`;
+    } else {
+      icon.className = 'fas fa-sort sort-icon';
+    }
+  });
+}
+
 // Render Course Table
 function renderTable() {
   const tbody = document.getElementById('courseTableBody');
   if (!tbody) return;
   tbody.innerHTML = '';
 
-  const search = document.getElementById('searchInput').value.toLowerCase().trim();
-  const filterBlock = document.getElementById('blockFilter').value;
+  const search = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+  const filterBlock = document.getElementById('blockFilter')?.value || '';
+  const filterStatus = document.getElementById('statusFilter')?.value || '';
 
-  const filtered = courses.filter(c => {
+  // 1. Filtering
+  let filtered = courses.filter(c => {
     const matchSearch = (c.code || '').toLowerCase().includes(search) || (c.name || '').toLowerCase().includes(search);
     const matchBlock = !filterBlock || c.block === filterBlock;
-    return matchSearch && matchBlock;
+
+    let matchStatus = true;
+    const score = (c.score10 !== null && c.score10 !== undefined && c.score10 !== '') ? parseFloat(c.score10) : null;
+    const conv = convertScore(c.score10);
+
+    if (filterStatus === 'gpa') {
+      matchStatus = conv.gpa4 !== null && score !== null && score <= 10.0 && (parseFloat(c.tc) || 0) > 0;
+    } else if (filterStatus === 'exempt') {
+      matchStatus = (score !== null && score > 10.0) || (parseFloat(c.tc) === 0 && c.passed) || (c.gradeChar === '--' && c.passed);
+    } else if (filterStatus === 'high') {
+      matchStatus = score !== null && score <= 10.0 && (score >= 8.5 || conv.letter === 'A' || conv.letter === 'A+');
+    } else if (filterStatus === 'medium') {
+      matchStatus = score !== null && score <= 10.0 && score >= 5.0 && score < 8.5;
+    } else if (filterStatus === 'failed') {
+      matchStatus = score !== null && score < 5.0;
+    } else if (filterStatus === 'unscored') {
+      matchStatus = score === null;
+    }
+
+    return matchSearch && matchBlock && matchStatus;
   });
+
+  // 2. Sorting
+  filtered.sort((a, b) => {
+    if (currentSort.column === 'default') {
+      const sttA = parseFloat(a.stt) || 9999;
+      const sttB = parseFloat(b.stt) || 9999;
+      return sttA - sttB;
+    }
+
+    const dir = currentSort.direction === 'asc' ? 1 : -1;
+
+    if (currentSort.column === 'code') {
+      return dir * (a.code || '').localeCompare(b.code || '');
+    }
+
+    if (currentSort.column === 'name') {
+      return dir * (a.name || '').localeCompare(b.name || '', 'vi');
+    }
+
+    if (currentSort.column === 'tc') {
+      const tcA = parseFloat(a.tc) || 0;
+      const tcB = parseFloat(b.tc) || 0;
+      return dir * (tcA - tcB);
+    }
+
+    if (currentSort.column === 'score') {
+      // Prioritize scored courses over non-scored or exempt
+      const numA = (a.score10 !== null && a.score10 !== undefined && a.score10 !== '') ? parseFloat(a.score10) : -1;
+      const numB = (b.score10 !== null && b.score10 !== undefined && b.score10 !== '') ? parseFloat(b.score10) : -1;
+      
+      // Keep exempt/special courses (>10) at bottom or distinct
+      const effA = numA > 10 ? -0.5 : numA;
+      const effB = numB > 10 ? -0.5 : numB;
+      return dir * (effA - effB);
+    }
+
+    if (currentSort.column === 'gpa') {
+      const gpaA = convertScore(a.score10).gpa4 ?? -1;
+      const gpaB = convertScore(b.score10).gpa4 ?? -1;
+      return dir * (gpaA - gpaB);
+    }
+
+    return 0;
+  });
+
+  updateSortIcons();
+
+  if (filtered.length === 0) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td colspan="8" style="text-align: center; color: var(--text-muted); padding: 24px;">Không tìm thấy môn học nào phù hợp với bộ lọc hiện tại.</td>`;
+    tbody.appendChild(tr);
+    return;
+  }
 
   filtered.forEach(c => {
     const conv = convertScore(c.score10);
@@ -757,6 +875,26 @@ document.addEventListener('DOMContentLoaded', () => {
   
   document.getElementById('searchInput').addEventListener('input', () => renderTable());
   document.getElementById('blockFilter').addEventListener('change', () => renderTable());
+  
+  const statusFilterEl = document.getElementById('statusFilter');
+  if (statusFilterEl) {
+    statusFilterEl.addEventListener('change', () => renderTable());
+  }
+
+  const sortSelectEl = document.getElementById('sortSelect');
+  if (sortSelectEl) {
+    sortSelectEl.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val === 'default') {
+        currentSort = { column: 'default', direction: 'asc' };
+      } else {
+        const parts = val.split('_');
+        currentSort = { column: parts[0], direction: parts[1] };
+      }
+      renderTable();
+    });
+  }
+
   document.getElementById('targetGpaInput').addEventListener('input', calculateTargetGPA);
   document.getElementById('futureTcInput').addEventListener('input', calculateTargetGPA);
 });
